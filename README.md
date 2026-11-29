@@ -11,13 +11,29 @@ The home screen also displays the local time and date (synchronized using NTP) a
 - Wi-Fi connectivity on the ESP32
 - Chat bubbles for user prompts and assistant replies
 - Home screen with clock, date, and weather information
-- LVGL animations and a small interactive character
+- LVGL animations and an interactive character
+
+## Prototype gallery
+
+**System architecture**
+
+![TinyChats system architecture](./TinyChats5.png)
+
+**Touchscreen interface**
+
+![TinyChats interface 1](./TinyChats1.jpg)
+
+![TinyChats interface 2](./TinyChats2.jpg)
+
+![TinyChats interface 3](./TinyChats3.jpg)
+
+![TinyChats interface 4](./TinyChats4.jpg)
 
 ## Hardware and software
 
 ### Hardware identified in the sketch
 
-- ESP32 Dev Module / ESP32-WROOM-class board (confirm the exact board used)
+- ESP32 Dev Module / ESP32-WROOM-class board (confirm the exact board variant)
 - 320 × 480 TFT touchscreen display
 - GT911 touch controller
 
@@ -27,10 +43,10 @@ The home screen also displays the local time and date (synchronized using NTP) a
 - LVGL 8.x
 - TFT_eSPI
 - TAMC_GT911
-- ArduinoJson (the sketch uses the ArduinoJson 7 `JsonDocument` API)
+- ArduinoJson
 - ESP32 core libraries: WiFi, HTTPClient, WiFiClientSecure, Wire, and time
 
-The TFT_eSPI display driver, pin configuration, and panel settings must match the actual display module. The touchscreen wiring/pin definitions are set in the sketch and may need adjustment for another board.
+The TFT_eSPI display driver, pin configuration, and panel settings must match the actual display module. The touchscreen wiring and pin definitions are set in the sketch and may need adjustment for another board.
 
 ## Configure credentials
 
@@ -50,7 +66,7 @@ The TFT_eSPI display driver, pin configuration, and panel settings must match th
 
 ## Security notes
 
-- The ESP32 connects directly to Groq. A key stored in device firmware can potentially be extracted from the device; this approach is suitable for a personal prototype, not for distributing devices with a shared private key. A backend proxy is a safer approach for a deployed product.
+- The ESP32 connects directly to Groq. A key stored in device firmware can potentially be extracted from the device; this approach is suitable for a personal prototype, not for distributing devices with a shared private key. A backend proxy is safer for a deployed product.
 - The current sketch calls `WiFiClientSecure::setInsecure()`, which disables TLS certificate verification. This should be replaced with certificate validation before using the project in a security-sensitive deployment.
 - Do not publish Wi-Fi credentials, API keys, or other private configuration.
 
@@ -62,7 +78,11 @@ TinyChats/
 ├── README.md
 ├── secrets.example.h
 ├── .gitignore
-└── images/                 # Optional photos and architecture diagram
+├── TinyChats1.jpg
+├── TinyChats2.jpg
+├── TinyChats3.jpg
+├── TinyChats4.jpg
+└── TinyChats5.png
 ```
 
 ## Notes
