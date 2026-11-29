@@ -1,0 +1,18 @@
+# Private credentials
+secrets.h
+config.h
+.env
+.env.*
+!.env.example
+
+# Arduino/build output
+*.bin
+*.elf
+*.map
+build/
+\.pio/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
